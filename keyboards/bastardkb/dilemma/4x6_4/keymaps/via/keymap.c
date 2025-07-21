@@ -25,45 +25,37 @@
 enum dilemma_keymap_layers {
     LAYER_BASE = 0,
     LAYER_NUM,
-    LAYER_FAST,
     LAYER_PTR,
 };
 
 enum {
     TD_GRV_ESC,
-    TD_M_RBRC,
-    TD_T_GRV,
     TD_PGUP_HOME,
     TD_PGDN_END,
     TD_BSPC_DEL,
-    TD_SLSH_QM,
     TD_PLUS_MUL,
     TD_MINS_DIV,
     TD_TAB_CAPSWORD,
     TD_TG3_ALT,
     TD_CLAN_GUI,
-    TD_TG_NUM_FAST,
+    TD_TG_NUM_CTRL,
     KC_SPCW = SAFE_RANGE,   // Macros part
-    KC_FAST,
 };
 
 #define TD_GRES TD(TD_GRV_ESC)
-#define TD_MRBR TD(TD_M_RBRC)
-#define TD_TGRV TD(TD_T_GRV)
 #define TD_UPHM TD(TD_PGUP_HOME)
 #define TD_DNEN TD(TD_PGDN_END)
-#define TD_SLQM TD(TD_SLSH_QM)
 #define TD_PLML TD(TD_PLUS_MUL)
 #define TD_MNDV TD(TD_MINS_DIV)
 #define TD_TBCW TD(TD_TAB_CAPSWORD)
 #define TD_TGAL TD(TD_TG3_ALT)
 #define TD_CLGU TD(TD_CLAN_GUI)
-#define TD_NUFA TD(TD_TG_NUM_FAST)
+#define TD_NUCT TD(TD_TG_NUM_CTRL)
 
-#define MT_DCTL MT(MOD_LCTL, KC_D)
-#define MT_FSFT MT(MOD_LSFT, KC_F)
-#define MT_JSFT MT(MOD_RSFT, KC_J)
-#define MT_KCTL MT(MOD_RCTL, KC_K)
+#define MT_MNSF MT(MOD_LSFT, KC_MINS)
+#define MT_EQTL MT(MOD_LCTL, KC_EQL)
+#define MT_SLSF MT(MOD_RSFT, KC_BSLS)
+
 #define MS_BTN1 KC_MS_BTN1
 #define MS_BTN2 KC_MS_BTN2
 #define MS_BTN3 KC_MS_BTN3
@@ -76,7 +68,6 @@ enum {
 // #define DILEMMA_AUTO_SNIPING_ON_LAYER LAYER_PTR
 
 #define LOWER MO(LAYER_NUM)
-#define RAISE MO(LAYER_FAST)
 #define PT_Z LT(LAYER_PTR, KC_Z)
 #define PT_SLSH LT(LAYER_PTR, KC_SLSH)
 
@@ -95,13 +86,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   // ╭──────────────────────────────────────────────────────╮ ╭──────────────────────────────────────────────────────╮
        TD_GRES,    KC_1,    KC_2,    KC_3,    KC_4,    KC_5,       KC_6,    KC_7,    KC_8,    KC_9,    KC_0, KC_RBRC,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-       TD_TBCW,    KC_Q,    KC_W,    KC_E,    KC_R, TD_TGRV,       KC_Y,    KC_U,    KC_I,    KC_O,    KC_P, KC_LBRC,
+       TD_TBCW,    KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,       KC_Y,    KC_U,    KC_I,    KC_O,    KC_P, KC_LBRC,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-        KC_EQL,    KC_A,    KC_S, MT_DCTL, MT_FSFT,    KC_G,       KC_H, MT_JSFT, MT_KCTL,    KC_L, KC_SCLN, KC_QUOT,
+       MT_EQTL,    KC_A,    KC_S,    KC_D,    KC_F,    KC_G,       KC_H,    KC_J,    KC_K,    KC_L, KC_SCLN, KC_QUOT,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-       KC_MINS,    KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,       KC_N, TD_MRBR, KC_COMM,  KC_DOT, TD_SLQM, KC_BSLS,
+       MT_MNSF,    KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,       KC_N,    KC_M, KC_COMM,  KC_DOT, KC_SLSH, MT_SLSF,
   // ╰──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────╯
-                         TD_CLGU,  KC_ENT,  KC_SPC, KC_BSPC,    TD_UPHM, TD_DNEN, TD_TGAL, TD_NUFA
+                         TD_CLGU,  KC_ENT,  KC_SPC, KC_BSPC,    TD_UPHM, TD_DNEN, TD_TGAL, TD_NUCT
   //                    ╰───────────────────────────────────╯ ╰───────────────────────────────────╯
   ),
 
@@ -119,29 +110,15 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //                    ╰───────────────────────────────────╯ ╰───────────────────────────────────╯
   ),
 
-  [LAYER_FAST] = LAYOUT(
-  // ╭──────────────────────────────────────────────────────╮ ╭──────────────────────────────────────────────────────╮
-        KC_GRV,    KC_1,    KC_2,    KC_3,    KC_4,    KC_5,       KC_6,    KC_7,    KC_8,    KC_9,    KC_0, KC_RBRC,
-  // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-       TD_TBCW,    KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,       KC_Y,    KC_U,    KC_I,    KC_O,    KC_P, KC_LBRC,
-  // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-         KC_NO,    KC_A,    KC_S,    KC_D,    KC_F,    KC_G,       KC_H,    KC_J,    KC_K,    KC_L, KC_SCLN, KC_QUOT,
-  // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-        KC_ESC,    KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,       KC_N,    KC_M, KC_COMM,  KC_DOT, KC_SLSH, KC_BSLS,
-  // ╰──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────╯
-                         TD_CLGU,  KC_ENT,  KC_SPC, KC_BSPC,    TD_UPHM, TD_DNEN, TD_TGAL, TD_NUFA
-  //                    ╰───────────────────────────────────╯ ╰───────────────────────────────────╯
-  ),
-
   [LAYER_PTR] = LAYOUT(
   // ╭──────────────────────────────────────────────────────╮ ╭──────────────────────────────────────────────────────╮
-        KC_F12,   KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,      KC_F6,   KC_F7,   KC_F8,   KC_F9,  KC_F10,  KC_F11,
+        KC_ESC,   KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,      KC_F6,   KC_F7,   KC_F8,   KC_F9,  KC_F10,  KC_F11,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-        KC_TAB, DRG_TOG, DRGSCRL, MS_BTN2, MS_BTN1, MS_BTN3,    MS_WHLT, MS_WHDN, MS_WHUP, MS_WHRT,   KC_NO,   KC_NO,
+        KC_TAB, DRG_TOG, DRGSCRL, MS_BTN2, MS_BTN1, MS_BTN3,    MS_WHLT, MS_WHDN, MS_WHUP, MS_WHRT,   KC_NO,  KC_F12,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-         KC_NO, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT,   KC_NO,    KC_LEFT, KC_DOWN,   KC_UP, KC_RGHT, KC_RSFT,   KC_NO,
+       KC_LCTL,    KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    KC_LEFT, KC_DOWN,   KC_UP, KC_RGHT, KC_RSFT,   KC_NO,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-         KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,    MS_BTN3, MS_BTN1, MS_BTN2, DRGSCRL, DRG_TOG,   KC_NO,
+       KC_LSFT,    KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    MS_BTN3, MS_BTN1, MS_BTN2, DRGSCRL, DRG_TOG,   KC_NO,
   // ╰──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────╯
                          KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
   //                    ╰───────────────────────────────────╯ ╰───────────────────────────────────╯
@@ -191,7 +168,6 @@ void rgb_matrix_update_pwm_buffers(void);
 const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
     [LAYER_BASE]       = {ENCODER_CCW_CW(KC_WH_U, KC_WH_D), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
     [LAYER_NUM]      = {ENCODER_CCW_CW(KC_UP, KC_DOWN), ENCODER_CCW_CW(KC_LEFT, KC_RGHT)},
-    [LAYER_FAST]      = {ENCODER_CCW_CW(KC_PGUP, KC_PGDN), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
     [LAYER_PTR]    = {ENCODER_CCW_CW(RGB_HUD, RGB_HUI), ENCODER_CCW_CW(RGB_SAD, RGB_SAI)},
 };
 // clang-format on
@@ -210,12 +186,9 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 
     switch (keycode) {
         case TD_GRES:
-        case TD_MRBR:
-        case TD_TGRV:
         case TD_UPHM:
         case TD_DNEN:
         case TD_TBCW:
-        case TD_SLQM:
         case TD_PLML:
         case TD_MNDV:
         {
@@ -228,7 +201,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             break;
         }
         case TD_TGAL:
-        case TD_NUFA:
+        case TD_NUCT:
         {
             action = &tap_dance_actions[TD_INDEX(keycode)];
             if (!record->event.pressed && action->state.count && !action->state.finished)
@@ -265,10 +238,6 @@ void tap_dance_tap_hold_finished(tap_dance_state_t *state, void *user_data) {
             {
                 caps_word_on();
             }
-            else if (tap_hold->hold == KC_FAST)
-            {
-                layer_invert(LAYER_FAST);
-            }
             else
             {
                 register_code16(tap_hold->hold);
@@ -295,17 +264,14 @@ void tap_dance_tap_hold_reset(tap_dance_state_t *state, void *user_data) {
 
 tap_dance_action_t tap_dance_actions[] = {
     [TD_GRV_ESC]        = ACTION_TAP_DANCE_TAP_HOLD(KC_GRV,     KC_ESC),
-    [TD_M_RBRC]         = ACTION_TAP_DANCE_TAP_HOLD(KC_M,       KC_RBRC),
-    [TD_T_GRV]          = ACTION_TAP_DANCE_TAP_HOLD(KC_T,       KC_GRV),
     [TD_PGUP_HOME]      = ACTION_TAP_DANCE_TAP_HOLD(KC_PGUP,    KC_HOME),
     [TD_PGDN_END]       = ACTION_TAP_DANCE_TAP_HOLD(KC_PGDN,    KC_END),
-    [TD_SLSH_QM]        = ACTION_TAP_DANCE_TAP_HOLD(KC_SLSH,    S(KC_SLSH)),
     [TD_PLUS_MUL]       = ACTION_TAP_DANCE_TAP_HOLD(KC_PPLS,    KC_PAST),
     [TD_MINS_DIV]       = ACTION_TAP_DANCE_TAP_HOLD(KC_PMNS,    KC_PSLS),
     [TD_TAB_CAPSWORD]   = ACTION_TAP_DANCE_TAP_HOLD(KC_TAB,     KC_SPCW),
     [TD_TG3_ALT]        = ACTION_TAP_DANCE_TAP_HOLD(LAYER_PTR,  KC_LALT),
     [TD_CLAN_GUI]       = ACTION_TAP_DANCE_TAP_HOLD(KC_NO,      KC_LGUI),
-    [TD_TG_NUM_FAST]    = ACTION_TAP_DANCE_TAP_HOLD(LAYER_NUM,  KC_FAST),
+    [TD_TG_NUM_CTRL]    = ACTION_TAP_DANCE_TAP_HOLD(LAYER_NUM,  KC_RCTL),
 };
 
 // Overrides part
@@ -336,9 +302,6 @@ bool caps_word_press_user(uint16_t keycode) {
         case KC_GRV:
         case KC_DOT:
         case KC_COMM:
-        case TD_TGRV:
-        case TD_MRBR:
-        case TD_SLQM:
             add_weak_mods(MOD_BIT(KC_LSFT));  // Apply shift to next key.
             return true;
 
