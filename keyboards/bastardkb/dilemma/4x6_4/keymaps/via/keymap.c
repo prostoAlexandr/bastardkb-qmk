@@ -52,9 +52,10 @@ enum {
 #define TD_CLGU TD(TD_CLAN_GUI)
 #define TD_NUCT TD(TD_TG_NUM_CTRL)
 
-#define MT_MNSF MT(MOD_LSFT, KC_MINS)
-#define MT_EQTL MT(MOD_LCTL, KC_EQL)
-#define MT_SLSF MT(MOD_RSFT, KC_BSLS)
+#define MT_MNSF MT(MOD_LSFT, KC_EQL)
+#define MT_EQTL MT(MOD_LCTL, KC_MINS)
+#define MT_SLSF MT(MOD_RSFT, KC_QUOT)
+#define MT_QTTL MT(MOD_RCTL, KC_BSLS)
 
 #define MS_BTN1 KC_MS_BTN1
 #define MS_BTN2 KC_MS_BTN2
@@ -88,9 +89,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
        TD_TBCW,    KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,       KC_Y,    KC_U,    KC_I,    KC_O,    KC_P, KC_LBRC,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-       MT_EQTL,    KC_A,    KC_S,    KC_D,    KC_F,    KC_G,       KC_H,    KC_J,    KC_K,    KC_L, KC_SCLN, KC_QUOT,
+       MT_MNSF,    KC_A,    KC_S,    KC_D,    KC_F,    KC_G,       KC_H,    KC_J,    KC_K,    KC_L, KC_SCLN, MT_SLSF,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-       MT_MNSF,    KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,       KC_N,    KC_M, KC_COMM,  KC_DOT, KC_SLSH, MT_SLSF,
+       MT_EQTL,    KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,       KC_N,    KC_M, KC_COMM,  KC_DOT, KC_SLSH, MT_QTTL,
   // ╰──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────╯
                          TD_CLGU,  KC_ENT,  KC_SPC, KC_BSPC,    TD_UPHM, TD_DNEN, TD_TGAL, TD_NUCT
   //                    ╰───────────────────────────────────╯ ╰───────────────────────────────────╯
@@ -116,9 +117,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
         KC_TAB, DRG_TOG, DRGSCRL, MS_BTN2, MS_BTN1, MS_BTN3,    MS_WHLT, MS_WHDN, MS_WHUP, MS_WHRT,   KC_NO,  KC_F12,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-       KC_LCTL,    KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    KC_LEFT, KC_DOWN,   KC_UP, KC_RGHT, KC_RSFT,   KC_NO,
+       KC_LSFT,    KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    KC_LEFT, KC_DOWN,   KC_UP, KC_RGHT, KC_RSFT,  KC_RSFT,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-       KC_LSFT,    KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    MS_BTN3, MS_BTN1, MS_BTN2, DRGSCRL, DRG_TOG,   KC_NO,
+       KC_LCTL,    KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    MS_BTN3, MS_BTN1, MS_BTN2, DRGSCRL, DRG_TOG,  KC_RCTL,
   // ╰──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────╯
                          KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
   //                    ╰───────────────────────────────────╯ ╰───────────────────────────────────╯
@@ -167,8 +168,8 @@ void rgb_matrix_update_pwm_buffers(void);
 // clang-format off
 const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
     [LAYER_BASE]       = {ENCODER_CCW_CW(KC_WH_U, KC_WH_D), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
-    [LAYER_NUM]      = {ENCODER_CCW_CW(KC_UP, KC_DOWN), ENCODER_CCW_CW(KC_LEFT, KC_RGHT)},
-    [LAYER_PTR]    = {ENCODER_CCW_CW(RGB_HUD, RGB_HUI), ENCODER_CCW_CW(RGB_SAD, RGB_SAI)},
+    [LAYER_NUM]        = {ENCODER_CCW_CW(KC_UP, KC_DOWN), ENCODER_CCW_CW(KC_BRID, KC_BRIU)},
+    [LAYER_PTR]        = {ENCODER_CCW_CW(RGB_HUD, RGB_HUI), ENCODER_CCW_CW(KC_LEFT, KC_RGHT)}
 };
 // clang-format on
 #endif // ENCODER_MAP_ENABLE
