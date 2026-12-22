@@ -227,10 +227,12 @@ bool is_mouse_record_user(uint16_t keycode, keyrecord_t *record) {
 }
 
 void keyboard_post_init_user(void) {
-    // Enable the auto pointer layer once after an EEPROM reset, later it is configurable in Argos.
+    // First boot defaults, applied once after an EEPROM reset, later both are configurable in Argos / VIA.
     if (eeconfig_read_user() == 0) {
         g_bkpd_config.auto_mouse_time = AUTO_MOUSE_TIME;
         bkpd_set_auto_mouse_layer_enabled(true); // also saves the config
+        rgb_matrix_enable();
+        rgb_matrix_mode(RGB_MATRIX_CUSTOM_EMBERS);
         eeconfig_update_user(1);
     }
     // The module stores the timeout but does not restore it on boot.
